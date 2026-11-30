@@ -213,8 +213,8 @@ void aimath_f32_default_mat_mul_atrt(const aitensor_t *a, const aitensor_t *b, a
 
 void aimath_f32_default_multiply(const aitensor_t *a, const aitensor_t *b, aitensor_t *result)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(a); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 	{
 		((float *) result->data)[i] = ((float *) a->data)[i] * ((float *) b->data)[i];
 	}
@@ -223,8 +223,8 @@ void aimath_f32_default_multiply(const aitensor_t *a, const aitensor_t *b, aiten
 
 void aimath_f32_default_divide(const aitensor_t *a, const aitensor_t *b, aitensor_t *result)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(a); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 	{
 		((float *) result->data)[i] = ((float *) a->data)[i] / ((float *) b->data)[i];
 	}
@@ -233,8 +233,8 @@ void aimath_f32_default_divide(const aitensor_t *a, const aitensor_t *b, aitenso
 
 void aimath_f32_default_scalar_mul(const void *scalar, const aitensor_t *a, aitensor_t *result)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(a); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 	{
 		((float *) result->data)[i] = *((float *) scalar) * ((float *) a->data)[i];
 	}
@@ -243,8 +243,8 @@ void aimath_f32_default_scalar_mul(const void *scalar, const aitensor_t *a, aite
 
 void aimath_f32_default_scalar_add(const void *scalar, const aitensor_t *a, aitensor_t *result)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(a); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 	{
 		((float *) result->data)[i] = *((float *) scalar) + ((float *) a->data)[i];
 	}
@@ -284,8 +284,8 @@ void aimath_f32_default_tensor_add(const aitensor_t *a, const aitensor_t *b, ait
 
 void aimath_f32_default_tensor_sub(const aitensor_t *a, const aitensor_t *b, aitensor_t *result)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(a); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 	{
 		((float *) result->data)[i] = ((float *) a->data)[i] - ((float *) b->data)[i];
 	}
@@ -309,8 +309,8 @@ void aimath_f32_default_tensor_sub_sparse8(const aitensor_t *a, const aitensor_t
 
 void aimath_f32_default_copy_tensor(const aitensor_t *from, aitensor_t *to)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(from); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(from); i < n; i++)
 	{
 		((float *) to->data)[i] = ((float *) from->data)[i];
 	}
@@ -374,10 +374,10 @@ void aimath_f32_default_sum(const aitensor_t *x, void *result)
 
 void aimath_f32_default_min(const aitensor_t *x, void *result)
 {
-    uint32_t i;
+    uint32_t i, n;
     float min_value = FLT_MAX;
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		if(((float *) x->data)[i] < min_value){
             min_value = ((float *) x->data)[i];
@@ -390,10 +390,10 @@ void aimath_f32_default_min(const aitensor_t *x, void *result)
 
 void aimath_f32_default_max(const aitensor_t *x, void *result)
 {
-    uint32_t i;
+    uint32_t i, n;
     float max_value = -FLT_MAX;
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		if(((float *) x->data)[i] > max_value){
             max_value = ((float *) x->data)[i];
@@ -406,9 +406,9 @@ void aimath_f32_default_max(const aitensor_t *x, void *result)
 
 void aimath_f32_default_sigmoid(const aitensor_t *x, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		((float *) result->data)[i] = 1.0f / (1.0f + expf(- ((float *) x->data)[i]));
 	}
@@ -417,8 +417,8 @@ void aimath_f32_default_sigmoid(const aitensor_t *x, aitensor_t *result)
 
 void aimath_f32_default_d_sigmoid(const aitensor_t *sigmoid_x, aitensor_t *result)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(sigmoid_x); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(sigmoid_x); i < n; i++)
 	{
 		// sigmoid'(x) = sigmoid(x) * (1 - sigmoid(x))
 		((float *) result->data)[i] = ((float *) sigmoid_x->data)[i] * (1.0f - ((float *) sigmoid_x->data)[i]);
@@ -428,9 +428,9 @@ void aimath_f32_default_d_sigmoid(const aitensor_t *sigmoid_x, aitensor_t *resul
 
 void aimath_f32_default_tanh(const aitensor_t *x, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 	float temp;
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 	    temp = expf(((float *) x->data)[i]);
 		((float *) result->data)[i] = (temp - (1.0f/temp)) / (temp + (1.0f/temp));
@@ -440,8 +440,8 @@ void aimath_f32_default_tanh(const aitensor_t *x, aitensor_t *result)
 
 void aimath_f32_default_d_tanh(const aitensor_t *tanh_x, aitensor_t *result)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(tanh_x); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(tanh_x); i < n; i++)
 	{
 		// tanh'(x) = 1 - (tanh(x))^2
 		((float *) result->data)[i] = 1.0f - (((float *) tanh_x->data)[i] * ((float *) tanh_x->data)[i]);
@@ -451,9 +451,9 @@ void aimath_f32_default_d_tanh(const aitensor_t *tanh_x, aitensor_t *result)
 
 void aimath_f32_default_relu(const aitensor_t *x, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		((float *) result->data)[i] = ((float *) x->data)[i] > 0.0f ? ((float *) x->data)[i] : 0.0f;
 	}
@@ -462,9 +462,9 @@ void aimath_f32_default_relu(const aitensor_t *x, aitensor_t *result)
 
 void aimath_f32_default_d_relu(const aitensor_t *x, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		((float *) result->data)[i] = ((float *) x->data)[i] >= 0.0f ? 1.0f : 0.0f;
 	}
@@ -473,9 +473,9 @@ void aimath_f32_default_d_relu(const aitensor_t *x, aitensor_t *result)
 
 void aimath_f32_default_leaky_relu(const aitensor_t *x, const void *alpha, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		((float *) result->data)[i] = ((float *) x->data)[i] >= 0.0f ? ((float *) x->data)[i] : ((float *) x->data)[i] * *((float *) alpha);
 	}
@@ -484,9 +484,9 @@ void aimath_f32_default_leaky_relu(const aitensor_t *x, const void *alpha, aiten
 
 void aimath_f32_default_d_leaky_relu(const aitensor_t *x, const void *alpha, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		((float *) result->data)[i] = ((float *) x->data)[i] >= 0.0f ? 1.0f : *((float *) alpha);
 	}
@@ -495,9 +495,9 @@ void aimath_f32_default_d_leaky_relu(const aitensor_t *x, const void *alpha, ait
 
 void aimath_f32_default_elu(const aitensor_t *x, const void *alpha, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		((float *) result->data)[i] = ((float *) x->data)[i] > 0.0f ? ((float *) x->data)[i] : (*((float *) alpha) * (exp(((float *) x->data)[i]) - 1.0f));
 	}
@@ -506,9 +506,9 @@ void aimath_f32_default_elu(const aitensor_t *x, const void *alpha, aitensor_t *
 
 void aimath_f32_default_d_elu(const aitensor_t *x, const void *alpha, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		((float *) result->data)[i] = ((float *) x->data)[i] > 0.0f ? 1.0f : (*((float *) alpha) * expf(((float *) x->data)[i]));
 	}
@@ -556,9 +556,9 @@ void aimath_f32_default_softmax(const aitensor_t *x, aitensor_t *result)
 
 void aimath_f32_default_softsign(const aitensor_t *x, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		((float *) result->data)[i] = ((float *) x->data)[i] / (1.0f + fabs(((float *) x->data)[i]));
 	}
@@ -567,9 +567,9 @@ void aimath_f32_default_softsign(const aitensor_t *x, aitensor_t *result)
 
 void aimath_f32_default_d_softsign(const aitensor_t *x, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		((float *) result->data)[i] = 1.0f / pow((1.0f + abs(((float *) x->data)[i])), 2);
 	}
@@ -580,10 +580,10 @@ void aimath_f32_default_d_softsign(const aitensor_t *x, aitensor_t *result)
 // target_data: f32
 void aimath_f32_default_binary_crossentropy_sum(const aitensor_t *predicted_data, const aitensor_t *target_data, void *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
 	*((float *) result) = 0.0f;
-	for(i = 0; i < aimath_tensor_elements(predicted_data); i++)
+	for(i = 0, n = aimath_tensor_elements(predicted_data); i < n; i++)
 	{
         *((float *) result) -= ((float *) target_data->data)[i] * logf(((float *) predicted_data->data)[i])
                 + (1.0f - ((float *) target_data->data)[i]) * logf(1.0f - ((float *) predicted_data->data)[i]);
@@ -604,10 +604,10 @@ void aimath_f32_default_binary_crossentropy_mean(const aitensor_t *predicted_dat
 // target_data: f32
 void aimath_f32_default_categorical_crossentropy_sum(const aitensor_t *predicted_data, const aitensor_t *target_data, void *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
 	*((float *) result) = 0.0f;
-	for(i = 0; i < aimath_tensor_elements(predicted_data); i++)
+	for(i = 0, n = aimath_tensor_elements(predicted_data); i < n; i++)
 	{
         if(((float *) target_data->data)[i] != 0){
             *((float *) result) -= ((float *) target_data->data)[i] * logf(((float *) predicted_data->data)[i]);
@@ -650,8 +650,8 @@ void aimath_f32_default_categorical_crossentropy_mean_sparse8(const aitensor_t *
 
 void aimath_f32_default_sqrt(const aitensor_t *x, aitensor_t *result)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		((float *) result->data)[i] = sqrt(((float *) x->data)[i]);
 	}
@@ -660,8 +660,8 @@ void aimath_f32_default_sqrt(const aitensor_t *x, aitensor_t *result)
 
 void aimath_f32_default_zero_tensor(aitensor_t *tensor)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(tensor); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(tensor); i < n; i++)
 	{
 		((float *) tensor->data)[i] = 0.0f;
 	}
@@ -676,8 +676,8 @@ void aimath_f32_default_init_zeros(aitensor_t *tensor)
 
 void aimath_f32_default_init_ones(aitensor_t *tensor)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(tensor); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(tensor); i < n; i++)
 	{
 		((float *) tensor->data)[i] = 1.0f;
 	}
@@ -686,8 +686,8 @@ void aimath_f32_default_init_ones(aitensor_t *tensor)
 
 void aimath_f32_default_tensor_init_uniform(aitensor_t *tensor, float from, float to)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(tensor); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(tensor); i < n; i++)
 	{
 		((float *) tensor->data)[i] = ((float) rand() / (float) RAND_MAX) * (to - from) + from;
 	}
@@ -858,9 +858,9 @@ void aimath_f32_default_variance_channelwise(const aitensor_t *x, int8_t channel
 
 void aimath_f32_default_exponential_moving_average(const aitensor_t *new_data, const void *momentum, aitensor_t *average)
 {
-    uint32_t i;
+    uint32_t i, n;
 
-    for(i = 0; i < aimath_tensor_elements(average); i++){
+    for(i = 0, n = aimath_tensor_elements(average); i < n; i++){
         ((float *) average->data)[i] = *((float *) momentum) * ((float *) average->data)[i]
                                             + (1.0f - *((float *) momentum)) * ((float *) new_data->data)[i];
     }

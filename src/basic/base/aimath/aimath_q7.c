@@ -186,11 +186,11 @@ void aimath_q7_calc_q_params_from_f32(float min_value, float max_value, aimath_q
 
 void aimath_q7_quantize_tensor_from_f32(const aitensor_t *tensor_f32, aitensor_t *tensor_q7)
 {
-    uint32_t i;
+    uint32_t i, n;
     uint16_t shift = ((aimath_q7_params_t *) tensor_q7->tensor_params)->shift;
     int8_t zero_point = ((aimath_q7_params_t *) tensor_q7->tensor_params)->zero_point;
 
-    for(i = 0; i < aimath_tensor_elements(tensor_f32); i++){
+    for(i = 0, n = aimath_tensor_elements(tensor_f32); i < n; i++){
         ((int8_t *) tensor_q7->data)[i] = FLOAT_TO_Q7(((float *) tensor_f32->data)[i], shift, zero_point);
     }
 
