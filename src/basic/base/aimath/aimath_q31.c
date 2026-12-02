@@ -153,11 +153,11 @@ void aimath_q31_calc_q_params_from_f32(float min_value, float max_value, aimath_
 
 void aimath_q31_quantize_tensor_from_f32(const aitensor_t *tensor_f32, aitensor_t *tensor_q31)
 {
-    uint32_t i;
+    uint32_t i, n;
     uint16_t shift = ((aimath_q31_params_t *) tensor_q31->tensor_params)->shift;
     int32_t zero_point = ((aimath_q31_params_t *) tensor_q31->tensor_params)->zero_point;
 
-    for(i = 0; i < aimath_tensor_elements(tensor_f32); i++){
+    for(i = 0, n = aimath_tensor_elements(tensor_f32); i < n; i++){
         ((int32_t *) tensor_q31->data)[i] = FLOAT_TO_Q31(((float *) tensor_f32->data)[i], shift, zero_point);
     }
 

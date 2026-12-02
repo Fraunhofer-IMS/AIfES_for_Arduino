@@ -202,7 +202,7 @@ void aimath_q7_default_mat_mul(const aitensor_t *a, const aitensor_t *b, aitenso
 
 void aimath_q7_default_multiply(const aitensor_t *a, const aitensor_t *b, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 	int32_t acc;
 
 	int32_t z_a = (int32_t) ((aimath_q7_params_t *) a->tensor_params)->zero_point;
@@ -213,7 +213,7 @@ void aimath_q7_default_multiply(const aitensor_t *a, const aitensor_t *b, aitens
 
 	// Check if zero point correction is needed
 	if(z_a != 0 && z_b != 0){
-        for(i = 0; i < aimath_tensor_elements(a); i++){
+        for(i = 0, n = aimath_tensor_elements(a); i < n; i++){
             // q_a * q_b
             acc = (int32_t) ((int8_t *) a->data)[i] * (int32_t) ((int8_t *) b->data)[i];
 
@@ -230,7 +230,7 @@ void aimath_q7_default_multiply(const aitensor_t *a, const aitensor_t *b, aitens
         }
 	}
 	else if(z_a != 0){
-        for(i = 0; i < aimath_tensor_elements(a); i++){
+        for(i = 0, n = aimath_tensor_elements(a); i < n; i++){
             // q_a * q_b
             acc = (int32_t) ((int8_t *) a->data)[i] * (int32_t) ((int8_t *) b->data)[i];
 
@@ -241,7 +241,7 @@ void aimath_q7_default_multiply(const aitensor_t *a, const aitensor_t *b, aitens
         }
     }
 	else if(z_b != 0){
-        for(i = 0; i < aimath_tensor_elements(a); i++){
+        for(i = 0, n = aimath_tensor_elements(a); i < n; i++){
             // q_a * q_b
             acc = (int32_t) ((int8_t *) a->data)[i] * (int32_t) ((int8_t *) b->data)[i];
 
@@ -252,7 +252,7 @@ void aimath_q7_default_multiply(const aitensor_t *a, const aitensor_t *b, aitens
         }
 	}
 	else{
-        for(i = 0; i < aimath_tensor_elements(a); i++){
+        for(i = 0, n = aimath_tensor_elements(a); i < n; i++){
             // q_a * q_b
             acc = (int32_t) ((int8_t *) a->data)[i] * (int32_t) ((int8_t *) b->data)[i];
 
@@ -265,7 +265,7 @@ void aimath_q7_default_multiply(const aitensor_t *a, const aitensor_t *b, aitens
 // Without zero point correction -> TODO
 void aimath_q7_default_scalar_mul(const void *scalar, const aitensor_t *a, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 	int32_t acc;
 
 	int32_t z_scalar = (int32_t) ((aiscalar_q7_t *) scalar)->zero_point;
@@ -276,7 +276,7 @@ void aimath_q7_default_scalar_mul(const void *scalar, const aitensor_t *a, aiten
 
 	// Check if zero point correction is needed
 	if(z_a != 0 && z_scalar != 0){
-        for(i = 0; i < aimath_tensor_elements(a); i++){
+        for(i = 0, n = aimath_tensor_elements(a); i < n; i++){
             // q_scalar * q_a
             acc = (int32_t) ((aiscalar_q7_t *) scalar)->value * (int32_t) ((int8_t *) a->data)[i];
 
@@ -293,7 +293,7 @@ void aimath_q7_default_scalar_mul(const void *scalar, const aitensor_t *a, aiten
         }
 	}
 	else if(z_a != 0){
-        for(i = 0; i < aimath_tensor_elements(a); i++){
+        for(i = 0, n = aimath_tensor_elements(a); i < n; i++){
             // q_scalar * q_a
             acc = (int32_t) ((aiscalar_q7_t *) scalar)->value * (int32_t) ((int8_t *) a->data)[i];
 
@@ -304,7 +304,7 @@ void aimath_q7_default_scalar_mul(const void *scalar, const aitensor_t *a, aiten
         }
     }
 	else if(z_scalar != 0){
-        for(i = 0; i < aimath_tensor_elements(a); i++){
+        for(i = 0, n = aimath_tensor_elements(a); i < n; i++){
             // q_scalar * q_a
             acc = (int32_t) ((aiscalar_q7_t *) scalar)->value * (int32_t) ((int8_t *) a->data)[i];
 
@@ -315,7 +315,7 @@ void aimath_q7_default_scalar_mul(const void *scalar, const aitensor_t *a, aiten
         }
 	}
 	else{
-        for(i = 0; i < aimath_tensor_elements(a); i++){
+        for(i = 0, n = aimath_tensor_elements(a); i < n; i++){
             // q_scalar * q_a
             acc = (int32_t) ((aiscalar_q7_t *) scalar)->value * (int32_t) ((int8_t *) a->data)[i];
 
@@ -330,7 +330,7 @@ void aimath_q7_default_scalar_mul(const void *scalar, const aitensor_t *a, aiten
 */
 void aimath_q7_default_tensor_add_different_shift(const aitensor_t *a, const aitensor_t *b, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
 	int16_t z_a = (int16_t) ((aimath_q7_params_t *) a->tensor_params)->zero_point;
 	int16_t z_b = (int16_t) ((aimath_q7_params_t *) b->tensor_params)->zero_point;
@@ -346,7 +346,7 @@ void aimath_q7_default_tensor_add_different_shift(const aitensor_t *a, const ait
 	if(s_a < s_b){
 		if(s_b < s_result){
             z_correct = z_b + (z_a << (s_b - s_a));
-			for(i = 0; i < aimath_tensor_elements(a); i++)
+			for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 			{
 				((int8_t *) result->data)[i] = (int8_t) (((((int16_t) ((int8_t *) a->data)[i] << (s_b - s_a))
                                                     + (int16_t) ((int8_t *) b->data)[i] - z_correct) << (s_result - s_b))
@@ -354,7 +354,7 @@ void aimath_q7_default_tensor_add_different_shift(const aitensor_t *a, const ait
 			}
 		} else {
             z_correct = z_b + (z_a << (s_b - s_a));
-			for(i = 0; i < aimath_tensor_elements(a); i++)
+			for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 			{
 				((int8_t *) result->data)[i] = (int8_t) (((((int16_t) ((int8_t *) a->data)[i] << (s_b - s_a))
                                                     + (int16_t) ((int8_t *) b->data)[i] - z_correct) >> (s_b - s_result))
@@ -365,7 +365,7 @@ void aimath_q7_default_tensor_add_different_shift(const aitensor_t *a, const ait
 	else{
 		if(s_a < s_result){
             z_correct = (z_b << (s_a - s_b)) + z_a;
-			for(i = 0; i < aimath_tensor_elements(a); i++)
+			for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 			{
 				((int8_t *) result->data)[i] = (int8_t) ((((int16_t) ((int8_t *) a->data)[i]
                                                     + ((int16_t) ((int8_t *) b->data)[i] << (s_a - s_b)) - z_correct) << (s_result - s_a))
@@ -373,7 +373,7 @@ void aimath_q7_default_tensor_add_different_shift(const aitensor_t *a, const ait
 			}
 		} else {
             z_correct = (z_b << (s_a - s_b)) + z_a;
-			for(i = 0; i < aimath_tensor_elements(a); i++)
+			for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 			{
 				((int8_t *) result->data)[i] = (int8_t) ((((int16_t) ((int8_t *) a->data)[i]
                                                     + ((int16_t) ((int8_t *) b->data)[i] << (s_a - s_b)) - z_correct) >> (s_a - s_result))
@@ -386,7 +386,7 @@ void aimath_q7_default_tensor_add_different_shift(const aitensor_t *a, const ait
 
 void aimath_q7_default_tensor_add_same_shift(const aitensor_t *a, const aitensor_t *b, aitensor_t *result)
 {
-    uint32_t i;
+    uint32_t i, n;
 
 	int16_t z_a = (int16_t) ((aimath_q7_params_t *) a->tensor_params)->zero_point;
 	int16_t z_b = (int16_t) ((aimath_q7_params_t *) b->tensor_params)->zero_point;
@@ -394,7 +394,7 @@ void aimath_q7_default_tensor_add_same_shift(const aitensor_t *a, const aitensor
 
 	int16_t z_correct = - z_a - z_b + z_result;
 
-    for(i = 0; i < aimath_tensor_elements(a); i++)
+    for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 	{
 		((int8_t *) result->data)[i] = (int8_t) ((int16_t) ((int8_t *) a->data)[i] + (int16_t) ((int8_t *) b->data)[i] + z_correct);
 	}
@@ -403,7 +403,7 @@ void aimath_q7_default_tensor_add_same_shift(const aitensor_t *a, const aitensor
 
 void aimath_q7_default_tensor_sub_different_shift(const aitensor_t *a, const aitensor_t *b, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 
 	int16_t z_a = (int16_t) ((aimath_q7_params_t *) a->tensor_params)->zero_point;
 	int16_t z_b = (int16_t) ((aimath_q7_params_t *) b->tensor_params)->zero_point;
@@ -419,7 +419,7 @@ void aimath_q7_default_tensor_sub_different_shift(const aitensor_t *a, const ait
 	if(s_a < s_b){
 		if(s_b < s_result){
             z_correct = z_b - (z_a << (s_b - s_a));
-			for(i = 0; i < aimath_tensor_elements(a); i++)
+			for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 			{
 				((int8_t *) result->data)[i] = (int8_t) (((((int16_t) ((int8_t *) a->data)[i] << (s_b - s_a))
                                                     - (int16_t) ((int8_t *) b->data)[i] + z_correct) << (s_result - s_b))
@@ -427,7 +427,7 @@ void aimath_q7_default_tensor_sub_different_shift(const aitensor_t *a, const ait
 			}
 		} else {
             z_correct = z_b - (z_a << (s_b - s_a));
-			for(i = 0; i < aimath_tensor_elements(a); i++)
+			for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 			{
 				((int8_t *) result->data)[i] = (int8_t) (((((int16_t) ((int8_t *) a->data)[i] << (s_b - s_a))
                                                     - (int16_t) ((int8_t *) b->data)[i] + z_correct) >> (s_b - s_result))
@@ -438,7 +438,7 @@ void aimath_q7_default_tensor_sub_different_shift(const aitensor_t *a, const ait
 	else{
 		if(s_a < s_result){
             z_correct = (z_b << (s_a - s_b)) - z_a;
-			for(i = 0; i < aimath_tensor_elements(a); i++)
+			for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 			{
 				((int8_t *) result->data)[i] = (int8_t) ((((int16_t) ((int8_t *) a->data)[i]
                                                     - ((int16_t) ((int8_t *) b->data)[i] << (s_a - s_b)) + z_correct) << (s_result - s_a))
@@ -446,7 +446,7 @@ void aimath_q7_default_tensor_sub_different_shift(const aitensor_t *a, const ait
 			}
 		} else {
             z_correct = (z_b << (s_a - s_b)) - z_a;
-			for(i = 0; i < aimath_tensor_elements(a); i++)
+			for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 			{
 				((int8_t *) result->data)[i] = (int8_t) ((((int16_t) ((int8_t *) a->data)[i]
                                                     - ((int16_t) ((int8_t *) b->data)[i] << (s_a - s_b)) + z_correct) >> (s_a - s_result))
@@ -459,7 +459,7 @@ void aimath_q7_default_tensor_sub_different_shift(const aitensor_t *a, const ait
 
 void aimath_q7_default_tensor_sub_same_shift(const aitensor_t *a, const aitensor_t *b, aitensor_t *result)
 {
-    uint32_t i;
+    uint32_t i, n;
 
 	int16_t z_a = (int16_t) ((aimath_q7_params_t *) a->tensor_params)->zero_point;
 	int16_t z_b = (int16_t) ((aimath_q7_params_t *) b->tensor_params)->zero_point;
@@ -467,7 +467,7 @@ void aimath_q7_default_tensor_sub_same_shift(const aitensor_t *a, const aitensor
 
 	int16_t z_correct = - z_a + z_b + z_result;
 
-    for(i = 0; i < aimath_tensor_elements(a); i++)
+    for(i = 0, n = aimath_tensor_elements(a); i < n; i++)
 	{
 		((int8_t *) result->data)[i] = (int8_t) ((int16_t) ((int8_t *) a->data)[i] - (int16_t) ((int8_t *) b->data)[i] + z_correct);
 	}
@@ -476,8 +476,8 @@ void aimath_q7_default_tensor_sub_same_shift(const aitensor_t *a, const aitensor
 
 void aimath_q7_default_copy_tensor(const aitensor_t *from, aitensor_t *to)
 {
-	uint32_t i;
-	for(i = 0; i < aimath_tensor_elements(from); i++)
+	uint32_t i, n;
+	for(i = 0, n = aimath_tensor_elements(from); i < n; i++)
 	{
 		((int8_t *) to->data)[i] = ((int8_t *) from->data)[i];
 	}
@@ -515,7 +515,7 @@ void aimath_q7_default_transpose_matrix(aitensor_t *x)
 
 void aimath_q7_default_sigmoid(const aitensor_t *x, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 	int16_t borders[3] = {16, 38, 80}; //  {1.0, 2.375, 5.0}
 	uint16_t border_shift = 4;
 
@@ -533,7 +533,7 @@ void aimath_q7_default_sigmoid(const aitensor_t *x, aitensor_t *result)
 		border_shift = 2 * border_shift - x_shift;
 	}
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		x_data_point = (int16_t) ((int8_t *) x->data)[i] - (int16_t) x_zero_point;
 		x_abs = x_data_point < 0 ? -x_data_point : x_data_point;
@@ -589,7 +589,7 @@ void aimath_q7_default_sigmoid(const aitensor_t *x, aitensor_t *result)
 
 void aimath_q7_default_elu(const aitensor_t *x, const void *alpha, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 	int16_t borders[4] = {-32, -64, -96, -127};
 	int16_t b[4] = {12, 22, 28, 32};
 	uint16_t border_shift = 5; //default value range (-4, 4)
@@ -626,7 +626,7 @@ void aimath_q7_default_elu(const aitensor_t *x, const void *alpha, aitensor_t *r
         //border_shift = 2* x_shift - border_shift;
 	}
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		x_data_point = (int16_t) ((int8_t *) x->data)[i] - x_zero_point;
 
@@ -663,12 +663,12 @@ void aimath_q7_default_elu(const aitensor_t *x, const void *alpha, aitensor_t *r
 }
 
 void aimath_q7_default_relu(const aitensor_t *x, aitensor_t *result) {
-    uint32_t i;
+    uint32_t i, n;
 
     uint16_t shift = ((aimath_q7_params_t *) x->tensor_params)->shift;
     int8_t zero_point = ((aimath_q7_params_t *) x->tensor_params)->zero_point;
 
-    for(i = 0; i < aimath_tensor_elements(x); i++)
+    for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
         ((int8_t *) result->data)[i] = ((int8_t *) x->data)[i] > zero_point ? ((int8_t *) x->data)[i] : zero_point;
 	}
@@ -681,10 +681,10 @@ void aimath_q7_default_relu(const aitensor_t *x, aitensor_t *result) {
 
 void aimath_q7_default_d_relu(const aitensor_t *x, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
     int8_t zero_point = ((aimath_q7_params_t *) x->tensor_params)->zero_point;
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		((int8_t *) result->data)[i] = ((int8_t *) x->data)[i] >= zero_point ? 1 : 0;
 	}
@@ -697,7 +697,7 @@ void aimath_q7_default_d_relu(const aitensor_t *x, aitensor_t *result)
 
 void aimath_q7_default_leaky_relu(const aitensor_t *x, const void *alpha, aitensor_t *result)
 {
-    uint32_t i;
+    uint32_t i, n;
     int32_t acc;
 
     int8_t z_alpha = ((aiscalar_q7_t *) alpha)->zero_point;
@@ -709,7 +709,7 @@ void aimath_q7_default_leaky_relu(const aitensor_t *x, const void *alpha, aitens
 
 	uint16_t output_shift = s_alpha; // Output has same shift as input
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
         if (((int8_t *) x->data)[i] > z_x) {
             ((int8_t *) result->data)[i] = ((int8_t *) x->data)[i];
@@ -764,7 +764,7 @@ void aimath_q7_default_leaky_relu(const aitensor_t *x, const void *alpha, aitens
 
 void aimath_q7_default_tanh(const aitensor_t *x, aitensor_t *result)
 {
-	uint32_t i;
+	uint32_t i, n;
 	int16_t borders[3] = {16, 38, 80}; //  {1.0, 2.375, 5.0}
 	uint16_t border_shift = 4;
 
@@ -782,7 +782,7 @@ void aimath_q7_default_tanh(const aitensor_t *x, aitensor_t *result)
 		border_shift = 2 * border_shift - x_shift;
 	}
 
-	for(i = 0; i < aimath_tensor_elements(x); i++)
+	for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
 		x_data_point = (int16_t) ((int8_t *) x->data)[i] - (int16_t) x_zero_point;
 		x_abs = x_data_point < 0 ? -x_data_point : x_data_point;
@@ -838,14 +838,14 @@ void aimath_q7_default_tanh(const aitensor_t *x, aitensor_t *result)
 
 void aimath_q7_default_softsign(const aitensor_t *x, aitensor_t *result)
 {
-    uint32_t i;
+    uint32_t i, n;
     int32_t acc;
     int32_t acc_denom;
 
     uint16_t shift = ((aimath_q7_params_t *) x->tensor_params)->shift;
     int8_t zero_point = ((aimath_q7_params_t *) x->tensor_params)->zero_point;
 
-    for(i = 0; i < aimath_tensor_elements(x); i++)
+    for(i = 0, n = aimath_tensor_elements(x); i < n; i++)
 	{
         if (((int8_t *) x->data)[i] > zero_point) {
             acc_denom = ((int8_t *) x->data)[i] - zero_point + (1 << shift);
@@ -957,10 +957,10 @@ void aimath_q7_default_softmax(const aitensor_t *x, aitensor_t *result) {
 // Set values to zero_point
 void aimath_q7_default_zero_tensor(aitensor_t *tensor)
 {
-	uint32_t i;
+	uint32_t i, n;
 	int8_t zero_point = ((aimath_q7_params_t *) tensor->tensor_params)->zero_point;
 
-	for(i = 0; i < aimath_tensor_elements(tensor); i++)
+	for(i = 0, n = aimath_tensor_elements(tensor); i < n; i++)
 	{
 		((int8_t *) tensor->data)[i] = zero_point;
 	}
@@ -970,11 +970,11 @@ void aimath_q7_default_zero_tensor(aitensor_t *tensor)
 // Init shift, zero_point and values to zero
 void aimath_q7_default_init_zeros(aitensor_t *tensor)
 {
-	uint32_t i;
+	uint32_t i, n;
 	((aimath_q7_params_t *) tensor->tensor_params)->shift = 0;
 	((aimath_q7_params_t *) tensor->tensor_params)->zero_point = 0;
 
-	for(i = 0; i < aimath_tensor_elements(tensor); i++)
+	for(i = 0, n = aimath_tensor_elements(tensor); i < n; i++)
 	{
 		((int8_t *) tensor->data)[i] = 0;
 	}
